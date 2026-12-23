@@ -1,0 +1,12 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #183c2e;
+  background: #f5f7f4;
+  line-height: 1.6;
+}
+
+body { margin: 0; }
+main { max-width: 40rem; margin: 10vh auto; padding: 1.5rem; }
+h1 { font-size: 2.5rem; margin-bottom: 0.25rem; }
+.status { padding: 1rem; border: 1px solid #9aae9f; border-radius: 0.5rem; }
+.note { color: #526358; }
