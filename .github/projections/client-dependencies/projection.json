@@ -1,0 +1,16 @@
+{
+  "id": "client-dependencies",
+  "title": "Client dependencies",
+  "extractor": "workspace-dependencies",
+  "renderer": "dependencies",
+  "inputs": {
+    "packageManager": "bun",
+    "root": "client"
+  },
+  "presentation": {
+    "versionAttributes": [
+      "version",
+      "resolved"
+    ]
+  }
+}

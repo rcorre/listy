@@ -1,0 +1,21 @@
+{
+  "id": "go-request-flows",
+  "title": "Go request flows",
+  "extractor": "go-request-flows",
+  "renderer": "architecture",
+  "execution": {
+    "environment": [
+      "HOME",
+      "USERPROFILE",
+      "APPDATA",
+      "LOCALAPPDATA",
+      "GOPATH",
+      "GOCACHE",
+      "GOMODCACHE"
+    ]
+  },
+  "relevance": [
+    "**/*.go",
+    "go.mod"
+  ]
+}

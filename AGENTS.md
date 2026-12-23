@@ -47,6 +47,15 @@ persist pending operations, and sync when the server is reachable. Do not rely
 on mobile background sync. Use idempotent operations and explicit conflict rules.
 Prefer a small deployment over extra services or frameworks.
 
+## Testing changes interactively
+
+For each change, run or update the server and client as needed so the user can
+try the current version. Verify the relevant endpoint or page is reachable and
+provide its URL. Prefer reusing a suitable existing instance; rebuild or restart
+when needed, and don't stop unrelated processes. If a port is in use, choose
+another. State any limitations or blockers, including HTTPS needs for testing
+from another device. Continue to run appropriate automated tests.
+
 ## Architecture reviews with Projections
 
 Use Projections to review structural changes as the codebase grows:
@@ -56,15 +65,16 @@ https://github.com/githubnext/projections/blob/main/SETUP.md
   then run `projections help agents explore` from the repository root.
 - Adopt relevant projections once code exists; add custom projections only for
   repository-specific structures not covered by built-ins.
-- For architecture-affecting work (dependencies, schemas, API/sync boundaries,
-  or deployment), use adopted projections to inspect the diff against the
-  agreed baseline and show results with `projections view show -p <id>`.
+- For every change, inspect and show all relevant available projections against
+  the agreed baseline using `projections view show -p <id>`. Give the user the
+  viewer URL and explain what the views show and omit. If none applies, or a
+  projection cannot run, say so rather than implying the change was visualized.
 - Review repository-provided executable code and ask the user before `--trust`.
 - Do not add or change CI integration without the user's approval.
 
-Projections CLI 0.9.0 is installed; no projections are adopted yet. Skeleton
-exploration found Go request flows (requires trust), Go dependencies (no external
-modules yet), and TypeScript public API (needs explicit entrypoint configuration
-and resolution of the client-local TypeScript install). Prefer evaluating Go
-request flows once a Git baseline exists; review its extractor and ask before
-trusting it. Re-run exploration as storage and sync are added.
+Projections CLI 0.9.0 is installed. `client-dependencies` shows frontend
+dependency changes without trust. `client-data-flow` shows inferred client list
+and storage relationships; it requires trust and has documented limitations in
+its projection directory. `go-request-flows` shows Go request flows and requires
+trust. Review the executable code and ask before trusting it; re-run discovery
+as storage and sync are added.

@@ -1,8 +1,9 @@
 # Listy
 
 A lightweight shared household list app. This is the initial skeleton: a Go HTTP
-server and a TypeScript/Preact frontend. Lists, SQLite persistence, synchronization,
-and PWA/offline support are not implemented yet.
+server and a TypeScript/Preact frontend. A single shopping list is stored on each
+device; SQLite persistence, sharing, synchronization, and offline app loading
+are not implemented yet.
 
 ## Requirements
 
@@ -31,6 +32,19 @@ Bun installs JavaScript dependencies and runs project commands. Vite transforms
 TypeScript and bundles browser assets; `tsc` separately checks types. Preact is
 our UI library. These tools are only needed on the development/build machine.
 Dependency versions are recorded in `client/bun.lock`; commit that file.
+
+## Local list
+
+Add and check items in the browser. Dexie wraps IndexedDB, the browser's local
+structured database. Each edit saves the item and a pending operation together in
+one transaction. Operations are retained in an outbox for future synchronization;
+they are not sent anywhere yet. Each browser has a separate list, and clearing
+browser storage can erase it. Changes are not backed up.
+
+The app must still be loaded from the server: there is no service worker or
+installable PWA yet. Secure contexts are needed for generating operation IDs:
+localhost works for development, while accessing the server from another device
+requires trusted HTTPS.
 
 ```sh
 make check   # Go vet + TypeScript type checking
@@ -64,5 +78,7 @@ browser's HTTP localhost exception applies only on the device running the server
 - `client/src/api/`: API calls, response validation, and tests.
 - `client/vite.config.ts`: frontend build and development proxy configuration.
 
-Storage, sync, and migrations directories will be added when implemented.
+`client/src/domain/` defines items and pending operations; `client/src/storage/`
+contains the IndexedDB implementation and tests. Sync and migrations directories
+will be added when implemented.
 See [AGENTS.md](AGENTS.md) for architectural decisions and Projections guidance.

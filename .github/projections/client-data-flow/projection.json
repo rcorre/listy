@@ -1,0 +1,18 @@
+{
+  "id": "client-data-flow",
+  "title": "Client data flow",
+  "extractor": {
+    "sources": [
+      ".github/projections/client-data-flow/extract.mjs"
+    ],
+    "command": [
+      "node",
+      ".github/projections/client-data-flow/extract.mjs"
+    ]
+  },
+  "renderer": "architecture",
+  "execution": {
+    "scope": ["client/src/ui/App.tsx", "client/src/storage/list-store.ts", "client/package.json", "client/bun.lock"]
+  },
+  "relevance": ["client/src/ui/**", "client/src/storage/**", "client/package.json", "client/bun.lock"]
+}
