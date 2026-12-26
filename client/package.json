@@ -7,7 +7,9 @@
   "scripts": {
     "dev": "bun --bun vite --host 127.0.0.1",
     "typecheck": "bun --bun tsc --noEmit",
-    "test": "bun test",
+    "test": "bun test ./src",
+    "test:e2e:install": "bun --bun playwright install chromium --only-shell",
+    "test:e2e": "bun --bun bddgen && bun --bun playwright test",
     "build": "bun run typecheck && bun --bun vite build"
   },
   "dependencies": {
@@ -15,9 +17,11 @@
     "preact": "^11.3.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@preact/preset-vite": "^2.10.6",
     "@types/bun": "^1.4.5",
     "fake-indexeddb": "^6.2.9",
+    "playwright-bdd": "^10.0.0",
     "typescript": "^7.1.2",
     "typescript-parser": "npm:typescript@^5.9.3",
     "vite": "^8.4.4"

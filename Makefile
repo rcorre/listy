@@ -1,4 +1,4 @@
-.PHONY: install dev-server dev-client check test build
+.PHONY: install dev-server dev-client check test test-e2e build
 
 install:
 	cd client && bun install --frozen-lockfile
@@ -16,6 +16,9 @@ check:
 test:
 	go test ./...
 	cd client && bun run test
+
+test-e2e: build
+	cd client && bun run test:e2e
 
 build:
 	cd client && bun run build

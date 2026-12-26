@@ -26,7 +26,7 @@ make dev-client
 
 Open <http://127.0.0.1:5173>. Vite serves the frontend and updates it as you edit.
 It forwards `/api` requests to Go at `127.0.0.1:8080`, so the browser uses one
-origin during development. The page checks `GET /api/health` on load.
+origin during development. `GET /api/health` is available as a server health check.
 
 Bun installs JavaScript dependencies and runs project commands. Vite transforms
 TypeScript and bundles browser assets; `tsc` separately checks types. Preact is
@@ -51,6 +51,34 @@ make check   # Go vet + TypeScript type checking
 make test    # Go tests + Bun tests
 make build   # Type-check/build frontend, then compile Go
 ```
+
+## Executable requirements
+
+Write user-visible behavior in [Gherkin feature files](client/e2e/features/):
+`Given` describes the starting state, `When` describes what someone does, and
+`Then` describes what they should see. The `.steps.ts` files under `client/e2e/`
+match those sentences to browser actions and assertions. `playwright-bdd`
+generates tests from the feature files; Playwright runs them in Chromium.
+Edit the features and steps, not the generated tests.
+
+```sh
+make install
+(cd client && bun run test:e2e:install)  # Download Chromium for Playwright
+make test-e2e
+```
+
+This runs separately from `make test`. It builds the production frontend and Go
+binary, starts a dedicated Go server on `127.0.0.1:4175`, and shuts the server down
+when the run ends. If that port is occupied, use `LISTY_E2E_PORT=4176 make test-e2e`.
+Each scenario starts with an isolated browser session. If a scenario fails,
+Playwright saves a trace (browser actions and page snapshots) in
+`client/test-results/` for debugging. This tooling is development-only and runs
+using Bun; it does not change the deployed server.
+
+The [first scenario](client/e2e/features/local-list.feature) checks that a checked
+item survives a reload using the real browser database. Go serves the app, but
+there is no list persistence or sync on the server yet. Once sync lands, add a
+scenario in which a second, independent browser sees an item added by the first.
 
 ## Run the production build
 
